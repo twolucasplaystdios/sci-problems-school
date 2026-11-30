@@ -1,0 +1,147 @@
+\documentclass[12pt,addpoints,answers]{exam}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+
+
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+
+
+\usetikzlibrary{tikzmark}
+\usetikzlibrary{positioning}
+
+\usepackage{fontspec}
+\usepackage[compat1, nointegrals]{wasysym}
+\setmainfont{CMU Concrete}
+\usepackage{unicode-math}
+\setmathfont{Concrete Math}
+
+\newcommand{\wasysymbol}[1]{{\usefont{U}{wasy}{m}{n}\char"#1}}
+\usepackage{xeCJK}
+\usepackage{zhnumber}
+
+% 設定單題配分的中文顯示（單數與複數皆設為「分」）
+\pointpoints{分}{分}
+\setCJKmainfont{思源宋體}
+
+\everymath{\displaystyle}
+\def\d{\mathrm{d}}
+\def\mymoon{\text{\wasysymbol{25}}}
+\def\Newton{\mathrm{N}}
+\def\meter{\mathrm{m}}
+
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+
+\begin{document}
+
+\begin{center}
+\fbox{\fbox{\parbox{5.5in}{
+\begin{center}
+本檔之試題皆為複習用途。 使用 \LaTeX 編譯。
+\end{center}
+}}}
+\end{center}
+
+\begin{questions}
+	\question[2 \half] 長安公車作直線運動的位置-時間關係圖如下圖所示，公車在時間$t=0$時開始移動，若質量固定不變，公車的動能會怎麼改變？請使用動能對時間之函數表示。 \\
+	\begin{center}
+	
+	\begin{tikzpicture}[scale=0.45]
+	\draw[thin, gray] (0,0) grid (11, 7);
+	\draw[thick, blue] (0,0) -- (10, 6);
+	\draw[-latex, black] (0,0) -- (11.5, 0) node[right] {$t (\unit{60s})$};
+	\draw[-latex, black] (0,0) -- (0, 7.5) node[above left] {$x (\unit{km})$};
+	\foreach \t [evaluate=\t as \tscaled using int(\t*10)]in {0, 2, 4, ..., 10} {
+		\fill (\t, 0) circle (4pt);
+		\node[below] at (\t, -0.15) {$\tscaled$};
+	}
+	
+	\foreach \x [evaluate=\x as \xscaled using int(\x*20)]in {0, 2, 4, 6} {
+		\fill (0, \x) circle (4pt);
+		\node[left] at (-0.15, \x) {$\xscaled$};
+	}
+	\end{tikzpicture} 
+	
+	\end{center}
+	\question[2 \half] 一輛質量為$\qty{4}{\kg}$的貨車以$\qty{108}{\km\per\hour}$的速度行駛，當駕駛看到路上有掉落物時，他以等加速度緊急剎車，花了$\qty{5}{\s}$，請分別畫出剎車時之速度-時間關係圖及力-時間關係圖。 \\
+	\begin{solution}
+	$$\qty{108}{\km\per\hour} = \qty{30}{\meter\per\second\squared} $$
+	\end{solution}
+	
+
+	\clearpage
+	\question[2 \half] {
+	一物體置於光滑水平面上，今水平拉動向右如\hyperref[fig:coord]{圖 1}，已知施力和物體移動的距離關係如\hyperref[fig:histogram2]{圖 2}，求物體在$C$時的動能。 \\
+	
+	\begin{figure}[H]
+		\centering
+        \begin{tikzpicture}[scale=0.5]
+			\draw[-latex, black] (0,0) -- (16.8, 0) node[right] {$x (\unit{m})$};
+			\foreach \x in {0, ..., 16} {
+				\fill (\x, 0) circle (2pt);
+				\node[below] at  (\x, -0.15 ) {$\x$};
+				}
+			\fill[blue] (0, 0) circle (3pt);
+			\draw[very thick, ->, blue] (0,0) -- (3, 0);
+			\node[above] at  (0, 0.15 ) {$A$};
+			\node[above] at  (8, 0.15 ) {$B$};
+			\node[above] at  (11, 0.15 ) {$C$};
+			\node[above] at  (16, 0.15 ) {$D$};
+	
+	
+		\end{tikzpicture}
+		\caption{}
+		\label{fig:coord}
+    \end{figure}
+    
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.5]
+			\draw[thin, gray] (0,0) grid (15, 4);
+			\draw[-latex, black] (0,0) -- (15.5, 0) node[right] {$|\Delta \vec{x}| (\unit{m})$};
+			\draw[-latex, black] (0,0) -- (0, 4.5) node[above left] {$|\vec{F}| (\unit{N})$};
+
+			\foreach \N in {0, ..., 4} {
+				\fill (0, \N) circle (4pt);
+				\node[left] at (-0.15, \N) {$\N$};
+			}
+			
+			\foreach \x in {7, 10, 15} {
+				\fill (\x, 0) circle (4pt);
+				\node[below] at (\x, -0.15 ) {$\x$};
+			}
+			\draw[thick, blue] (0,1) -- (7, 1)-- (7, 3)-- (10, 3) -- (10, 2) -- (15, 2);
+
+			\node[right] at ( 0, 3) {$A$};
+			\fill (7, 3) circle (4pt);
+			\node[above] at (7, 3) {$B$};
+			\fill (10, 3) circle (4pt);
+			\node[above] at (10, 3) {$C$};
+			\fill (15, 2) circle (4pt);
+			\node[above] at (15, 2) {$D$};
+		\end{tikzpicture} 
+		\caption{}
+		\label{fig:histogram2}
+    \end{figure}
+	
+	\begin{solution}
+
+		註記：敘述與長安國中九年級試題考卷第22題一致，選項為$\qty{7}{\joule}$、$\qty{9}{\joule}$、$\qty{16}{\joule}$、$\qty{26}{\joule}$。 \\
+
+		依據功能定理，$W_{\text{net}} = \Delta E_k$：
+		\begin{align*}
+			\Delta E_k &= \vec{F} \cdot \Delta \vec{x} \\
+			&= \qty{3}{\newton} \cdot \qty{10}{\meter} \\
+			&= \qty{30}{\joule}
+		\end{align*}
+		
+	\end{solution}
+	}
+
+\end{questions}
+
+\end{document}
